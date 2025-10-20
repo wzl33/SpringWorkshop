@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Spring Validation Workshop</title>
+    <style>
+        .error { color: red; font-size: 0.9em; } /* 错误信息样式 */
+    </style>
+</head>
+<body>
+<h3>Create New Customer</h3>
+<form th:action="@{/customer/createCustomer}" method="post"
+      th:object="${customer}">
+    <table>
+        <tbody>
+        <tr>
+            <td>Name:</td>
+            <td>
+                <input type="text" th:field="*{name}" />
+                <span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+            </td>
+        </tr>
+        <tr>
+            <td>Email:</td>
+            <td>
+                <input type="text" th:field="*{email}" />
+                <span class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+            </td>
+        </tr>
+        <tr>
+            <td>Gender:</td>
+            <td>
+                <input type="text" th:field="*{gender}" />
+                <span class="error" th:if="${#fields.hasErrors('gender')}" th:errors="*{gender}"></span>
+            </td>
+        </tr>
+        <tr><td>&nbsp;</td></tr>
+
+        <tr>
+            <td></td>
+            <td><input type="submit" value="Create" /></td>
+        </tr>
+        </tbody>
+    </table>
+    </form>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Spring Validation Workshop</title>
+    <style>
+        .error { color: red; font-size: 0.9em; } /* 错误信息样式 */
+    </style>
+</head>
+<body>
+<h3>Create New Card(optional)</h3>
+<form th:action="@{/customer/createCard}" method="post" th:object="${creditCard}">
+    <table>
+        <tbody>
+        <tr>
+            <td>Number:</td>
+            <td>
+                <input type="text" th:field="*{cardNumber}" />
+                <!-- 正确的错误提示标签：字段名与实体类、前端完全一致 -->
+                <span class="error" th:if="${#fields.hasErrors('cardNumber')}" th:errors="*{cardNumber}"></span>
+            </td>
+        </tr>
+        <tr>
+            <td>Expiration:</td>
+            <td>
+                <input type="text" th:field="*{expiration}" />
+                <span class="error" th:if="${#fields.hasErrors('expiration')}" th:errors="*{expiration}"></span>
+            </td>
+        </tr>
+        <tr>
+            <td>CVV:</td>
+            <td>
+                <input type="text" th:field="*{CVV}" />
+                <span class="error" th:if="${#fields.hasErrors('CVV')}" th:errors="*{CVV}"></span>
+            </td>
+        </tr>
+        <tr><td>&nbsp;</td></tr>
+
+        <tr>
+            <td></td>
+            <td><input type="submit" value="Create" /></td>
+        </tr>
+        </tbody>
+    </table>
+</form>
+</body>
+</html>
