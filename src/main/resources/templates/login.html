@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>用户登录</title>
+    <style>
+        /* 简单样式：居中表单、错误信息标红 */
+        .login-container {
+            width: 400px;
+            margin: 100px auto;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .error-message {
+            color: #dc3545; /* 红色错误提示 */
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+<div class="login-container">
+    <h2 style="text-align: center; margin-bottom: 20px;">用户登录</h2>
+
+    <!-- 登录表单：绑定后端 @ModelAttribute("User") 的 User 对象 -->
+    <form th:action="@{/login}" method="post" th:object="${User}">
+        <!-- 用户名输入框 + 验证错误展示 -->
+        <div class="form-group">
+            <label for="username">用户名</label>
+            <!-- th:field 绑定 User 对象的 username 字段 -->
+            <input type="text" id="username" th:field="*{username}" placeholder="请输入用户名">
+            <!-- 显示 username 字段的验证错误（如 @NotBlank 的 message） -->
+            <p class="error-message" th:errors="*{username}"></p>
+        </div>
+
+        <!-- 密码输入框 + 验证错误展示 -->
+        <div class="form-group">
+            <label for="password">密码</label>
+            <!-- th:field 绑定 User 对象的 password 字段 -->
+            <input type="password" id="password" th:field="*{password}" placeholder="请输入密码">
+            <!-- 显示 password 字段的验证错误（如 @Size 的 message） -->
+            <p class="error-message" th:errors="*{password}"></p>
+        </div>
+
+        <!-- 提交按钮 -->
+        <button type="submit">登录</button>
+    </form>
+</div>
+</body>
+</html>
