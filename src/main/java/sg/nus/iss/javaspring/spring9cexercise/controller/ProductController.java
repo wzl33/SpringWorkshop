@@ -11,17 +11,17 @@ public class ProductController {
     @GetMapping("/list")
     public String list(HttpSession session){
         String username = (String) session.getAttribute("username");
-    if (username != null&& !username.isEmpty()){
+   // if (username != null&& !username.isEmpty()){
         return "product-list";
-    }
-    return "login";
+        //}
+    //return "login";
     }
     @GetMapping("/create")
     public String create(HttpSession session){
         String username = (String) session.getAttribute("username");
-        if (username != null&& !username.isEmpty()){
+      //  if (username != null&& !username.isEmpty()){
             return "product-create";
-        }
-        return "login";
+       // }
+        //return "login";
     }
 }

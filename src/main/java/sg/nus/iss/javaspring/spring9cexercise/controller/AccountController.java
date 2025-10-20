@@ -10,16 +10,16 @@ import org.springframework.web.bind.annotation.RequestMapping;
 public class AccountController {
     @GetMapping("/edit")
     public String edit(HttpSession session) {
-        if (session.getAttribute("username") != null) {
+       // if (session.getAttribute("username") != null) {
         return "account-edit";
-        }
-        return "login";
+        //}
+        //return "login";
     }
     @GetMapping("/delete")
     public String delete(HttpSession session) {
-        if (session.getAttribute("username") != null) {
+       // if (session.getAttribute("username") != null) {
             return "account-delete";
-        }
-        return "login";
+        //}
+        //return "login";
     }
 }
