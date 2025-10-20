@@ -28,7 +28,8 @@ public class WebInterceptor implements HandlerInterceptor {
     }
     else {
         response.sendRedirect("/login");
-        throw new IOException("not logged in");
+        return false;
+        //throw new IOException("not logged in");
     }
     }
     @Override
