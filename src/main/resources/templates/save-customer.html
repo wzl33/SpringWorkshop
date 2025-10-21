@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Save Customer</title>
+</head>
+<body>
+<h1>Save Customer</h1>
+<form action="#" th:action="@{/saveCustomer}" th:object="${customer}" method="post">
+    <p>ID: <input type="text" th:field="*{id}" readonly/></p>
+    <p>Name: <input type="text" th:field="*{name}" /></p>
+    <p>Phone: <input type="text" th:field="*{handPhoneNumber}" /></p>
+    <p>Address: <input type="text" th:field="*{address}" /></p>
+    <button type="submit">Save</button>
+</form>
+</body>
+</html>
